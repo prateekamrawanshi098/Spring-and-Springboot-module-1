@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "COYq0ttlaBA7CsaGMeJtO",
+      "type": "text",
+      "x": 365,
+      "y": 136,
+      "width": 858.938747580474,
+      "height": 1300,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1434722702,
+      "version": 1064,
+      "versionNonce": 64271940,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795365955151,
+      "link": null,
+      "locked": false,
+      "text": "Using Annotations  -->$1BeanLifeCycle-Ex-1\n------------------------\n\n-> To handle the lifecycles methods of bean using annotations, Spring provides us two\nannotations namely @PostConstruct and @PreDestroy .\n\n-> The @PostConstruct annotation when applied on a method makes it behave like\ninit() method i.e the container calls ot on startup and as the bean instantiated .\n\n-> The @PreDestroy annotation when applied on a method makes it behave like\ndestroy method i.e the container calls it as soon as it is closed .\n\n\n\n\nExtra Steps Needed \n-------------------------\n\nHowever to be able to use these annoatations we have to take some extra steps :\n\n-> Add 2 jar files called javax.annotation-api-1.2.jar and spring-aop.jar\n\n-> Changes the schema of XML .\n\n-> Add a new tag in XML called < context:annotation-config / > which activates the\nannotation detection in bean class .\n\n\n\nQ. Do lifecycle bean methods work for prototype bean also ?\n\nA. Yes, lifecycle methods do work for a prototype bean in Spring , but with some\nimportant differences compared to singleton beans .\n\n-> @PostConstruct and Intialization Methods\n  \n  --> The methods are called after the bean has been instantiated and dependency\ninjection is complete .\n\n-> @PreDestroy and Destruction Methods :\n\n  --> Unlike singleton beans , where the @PreDestroy method or custom destruction\nmethods are involved when the application context is closed , the prototype-scoped\nbeans are not managed for destruction by the Spring container .\n\n--> This means that @PreDestroy and custom destruction methods are not\nautomatically called for prototype beans .\n\n\n-> If you use all the ways then the preference are as follows :\n\nannotation >  Interfaces  >  xml configuration",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Using Annotations  -->$1BeanLifeCycle-Ex-1\n------------------------\n\n-> To handle the lifecycles methods of bean using annotations, Spring provides us two annotations namely @PostConstruct and @PreDestroy .\n\n-> The @PostConstruct annotation when applied on a method makes it behave like init() method i.e the container calls ot on startup and as the bean instantiated .\n\n-> The @PreDestroy annotation when applied on a method makes it behave like destroy method i.e the container calls it as soon as it is closed .\n\n\n\n\nExtra Steps Needed \n-------------------------\n\nHowever to be able to use these annoatations we have to take some extra steps :\n\n-> Add 2 jar files called javax.annotation-api-1.2.jar and spring-aop.jar\n\n-> Changes the schema of XML .\n\n-> Add a new tag in XML called < context:annotation-config / > which activates the annotation detection in bean class .\n\n\n\nQ. Do lifecycle bean methods work for prototype bean also ?\n\nA. Yes, lifecycle methods do work for a prototype bean in Spring , but with some important differences compared to singleton beans .\n\n-> @PostConstruct and Intialization Methods\n  \n  --> The methods are called after the bean has been instantiated and dependency injection is complete .\n\n-> @PreDestroy and Destruction Methods :\n\n  --> Unlike singleton beans , where the @PreDestroy method or custom destruction methods are involved when the application context is closed , the prototype-scoped beans are not managed for destruction by the Spring container .\n\n--> This means that @PreDestroy and custom destruction methods are not automatically called for prototype beans .\n\n\n-> If you use all the ways then the preference are as follows :\n\nannotation >  Interfaces  >  xml configuration",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

@@ -1,0 +1,188 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "BZZVLl95-6IggOAgt6zXk",
+      "type": "text",
+      "x": 91,
+      "y": 120,
+      "width": 493.7152376983275,
+      "height": 1875,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 2101236869,
+      "version": 2430,
+      "versionNonce": 1488202437,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "idnsl-yz20liH8Fq84_eg",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1795369045080,
+      "link": null,
+      "locked": false,
+      "text": "Dependency injection with Annotations\n====================================\n\n-> In XML Our java code contains the actual\ndependency .\n\n-> While the information about how to inject it is\nsitting somewhere else .\n\n-> With annotations , we can express the\ndependecny directly in the java class .\n\n-> XML works perfectly .\n\n-> But when applications become larger, then the\nXML configuration can become lengthy .\n\nAnnotations allows us to move much of this\nconfiguration into the java classes themselves .\n\n\nIntroduction To Annotations\n===========================\n\n-> An annotation is a tag representing metadata\nabout classes , interfaces, variables, methods, or\nfields .\n\n-> metadata means providing additional\ninformation to the compiler and JVM .\n\n-> Annotations were introduced in Java 5 and\ntoday they are extensively used not in Java but\nalso in frameworks like Hibernate and Spring .\n\n\nSome of the characteristics of annotations are :\n------------------------------------------------------------\n\n-> begin with ' @ ' .\n\n-> Do n ot alter the execution of the program .\n\n-> Provide supplemental ( additional ) information\nto link metadata with elements of a program such\nas classes, variables, methods , etc .\n\n-> Are different from comments since they can\naffect how the program is treated by the compiler\n.\n\n-> Like java , the spring framework also provides\nus annotations .\n\n-> Spring annotations provide a way to :\n\n  --> configure Spring beans .\n\n  --> manage dependency injection , and \n\n  --> define the behaviour of our application in a\ndeclarative manner  .\n\n-> these annotations helps reduce or eliminate\nthe need for XML-based configuration, making our\ncode cleaner and easier to maintain .\n\n->Spring annotations were introduced in Spring\n2.5 , which was released in Nov 2007 .\n\n-> This release marked a significant shift from\nxml based configuration that had been\npredominant in earlier versions of the framework,\ntowards a more annotation-driven and\nconvention-over-configuration approach .",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Dependency injection with Annotations\n====================================\n\n-> In XML Our java code contains the actual dependency .\n\n-> While the information about how to inject it is sitting somewhere else .\n\n-> With annotations , we can express the dependecny directly in the java class .\n\n-> XML works perfectly .\n\n-> But when applications become larger, then the XML configuration can become lengthy .\n\nAnnotations allows us to move much of this configuration into the java classes themselves .\n\n\nIntroduction To Annotations\n===========================\n\n-> An annotation is a tag representing metadata about classes , interfaces, variables, methods, or fields .\n\n-> metadata means providing additional information to the compiler and JVM .\n\n-> Annotations were introduced in Java 5 and today they are extensively used not in Java but also in frameworks like Hibernate and Spring .\n\n\nSome of the characteristics of annotations are :\n------------------------------------------------------------\n\n-> begin with ' @ ' .\n\n-> Do n ot alter the execution of the program .\n\n-> Provide supplemental ( additional ) information to link metadata with elements of a program such as classes, variables, methods , etc .\n\n-> Are different from comments since they can affect how the program is treated by the compiler .\n\n-> Like java , the spring framework also provides us annotations .\n\n-> Spring annotations provide a way to :\n\n  --> configure Spring beans .\n\n  --> manage dependency injection , and \n\n  --> define the behaviour of our application in a declarative manner  .\n\n-> these annotations helps reduce or eliminate the need for XML-based configuration, making our code cleaner and easier to maintain .\n\n->Spring annotations were introduced in Spring 2.5 , which was released in Nov 2007 .\n\n-> This release marked a significant shift from xml based configuration that had been predominant in earlier versions of the framework, towards a more annotation-driven and convention-over-configuration approach .",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "TBFOLwVeF5k5Q2PtUQyU7",
+      "type": "line",
+      "x": 96.55130760563826,
+      "y": 1995.1362742753483,
+      "width": 283.9625685705066,
+      "height": 1.518516409467793,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 2071338027,
+      "version": 100,
+      "versionNonce": 1816275819,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795369040654,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          283.9625685705066,
+          1.518516409467793
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "idnsl-yz20liH8Fq84_eg",
+      "type": "arrow",
+      "x": 233.21778445775374,
+      "y": 2009.5621801652937,
+      "width": 0,
+      "height": 32.64810280356096,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 627017227,
+      "version": 29,
+      "versionNonce": 1277910885,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795369045080,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          32.64810280356096
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "BZZVLl95-6IggOAgt6zXk",
+        "focus": 0.42388740067750347,
+        "gap": 14.56218016529374
+      },
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "s0MUtWFvdJ1DSPCbMlnLo",
+      "type": "text",
+      "x": 99.5883404245742,
+      "y": 2063.469512701406,
+      "width": 506.0844143492982,
+      "height": 1700,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": null,
+      "seed": 1135892139,
+      "version": 1517,
+      "versionNonce": 954479979,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795370182855,
+      "link": null,
+      "locked": false,
+      "text": "It means that the framework \nprovides sensible default\nsettings ( conventions ) , so you \ndon't have to manually \nconfigure everything .\n\n\nSix categories of annotations in Spring\n====================================\n\n1. Spring Bean Annotations\n\n2. Spring Core Annotations\n\n3. Spring Web Annotations\n\n4. Spring Data Annotations\n\n5. Spring Boot Annotations\n\n6. Spring Scheduling Annotations \n\n\n1. Spring Bean annotations\n----------------------------------\n\n1. @Component\n\n2. @Configuration\n\n3. @ComponentScan\n\n4. @Service\n\n5. @Repository\n\n6. @Controller\n\n\n1. @Component Annotation\n----------------------------------\n\n-> In spring , a component is special kind of class\nthat can be autodetected by Spring IOC and used\nfor dependency .\n\n-> It is also called sterotype annotation.\n\n-> To define a component , there is a special class-\nlevel annotation called @Component from the\norg.springframework.sterotype package .\n\n-> Whenever we use @Component, the Spring IOC\nautomatically identifies all classes annotated with\nit and creates corresponding managed beans .\n\n-> The id/name of the bean will be same as the\nclass name with first letter lowercase .\n\n-> For ex- If class name is Student the bean name\nwill be Student .\n\n-> By default , there is only one bean for every\ncomponent .\n\n-> When you start the ApplicationContext, Spring\ndiscovers the class through component scanning\nand creates its bean immediately (by default).",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "It means that the framework \nprovides sensible default\nsettings ( conventions ) , so you \ndon't have to manually \nconfigure everything .\n\n\nSix categories of annotations in Spring\n====================================\n\n1. Spring Bean Annotations\n\n2. Spring Core Annotations\n\n3. Spring Web Annotations\n\n4. Spring Data Annotations\n\n5. Spring Boot Annotations\n\n6. Spring Scheduling Annotations \n\n\n1. Spring Bean annotations\n----------------------------------\n\n1. @Component\n\n2. @Configuration\n\n3. @ComponentScan\n\n4. @Service\n\n5. @Repository\n\n6. @Controller\n\n\n1. @Component Annotation\n----------------------------------\n\n-> In spring , a component is special kind of class that can be autodetected by Spring IOC and used for dependency .\n\n-> It is also called sterotype annotation.\n\n-> To define a component , there is a special class-level annotation called @Component from the org.springframework.sterotype package .\n\n-> Whenever we use @Component, the Spring IOC automatically identifies all classes annotated with it and creates corresponding managed beans .\n\n-> The id/name of the bean will be same as the class name with first letter lowercase .\n\n-> For ex- If class name is Student the bean name will be Student .\n\n-> By default , there is only one bean for every component .\n\n-> When you start the ApplicationContext, Spring discovers the class through component scanning and creates its bean immediately (by default).",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
