@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "-xg_w3RGEZpoIl7wFpi-p",
+      "type": "text",
+      "x": 80,
+      "y": 117,
+      "width": 529,
+      "height": 2700,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1818131823,
+      "version": 3053,
+      "versionNonce": 1523564399,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795679369620,
+      "link": null,
+      "locked": false,
+      "text": "Injectiong Dependencies\n=======================\n\n-> Till now using @Component we have just\ninstantiated the Bean class .\n\n-> If our Bean class contain instance variable then\nall of them will be set to their default values as soon\nas the bean object gets created  .\n\n-> So to inject values in them Spring provides us 2\nannotations :\n\n-> @Value and @Autowired \n\n\nThe @Value Annotation\n=====================\n\n-> @VAlue is a core annotation in SPring that is\nprimarily used for assigning default values to\ninstance varaibles and method parameters .\n\n-> It also offers developers to inject values from\nproperty files into the class members .\n\n-> Syntax\n------------\n\n@Value ( \" value to be injected \" )\n\nWe can write @Value at the :\n\n-> field level   ( instance variable )  --> $1-Annot-\nDIEx-1\n\n-> method level  (Working of setter) --> $2 Annot-\nDIEx-2\n\n-> along with the arguement of the method or\nconstructor .\n\n\n3 important Points About Suing @Value With\nConstructor\n------------------------------------------------------------------\n------\n\n1. If we are using @Component to create bean and\nconstructor of the class is parametrized and accepts\nprimitive types of arguements then we have to\ncompulsorily use @Value annotation .\n\n2. All @Value() annotation must be used with\nconstructor arguement only , that is , Spring does\nnot allow us to use @Value() annotation at the top\nof constructor like it allow for methods .\n\n3. The @Value annotation has to be used with every\nparameter of the constructor .\n\n\n\nIntroduction Properties File\n=========================\n\n-> A properties file in Spring is a configuration file\nused to store application settings, configuration\nparameters, and other key-value pairs .\n\n-> These properties can be separated from the\napplication code , making it easier manage\nconfiguration across different environments .\n\n-> The properties file typically has a .properties\nextension and is a simple text file .\n\n\nSyntax\n---------\n\n@Value ( \" $ { key } \" )\n\nex - In properties file\n-> student.name=Amit\n\n- In Component class\n-> @Value ( \" $ { student.name } \" )\n\nThe @PropertySource Annotation \n----------------------------------------\n\nWe use @PropertySource annotation in our\n@Configuration class and has the following syntax .\n\nSyntax\n---------\n\n-> @PropertySource ( \" classpath : < path to the\nproperty file > \" )\n\n-> If you forget to define a property in the\nproperties file, Spring can inject the placeholder itself\nas a literal String rather than throwing an error,\ndepending on how the placeholder is configured.\n\n-> To avoid this we can give default value inside the\n@Value palceholder using colon : .",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Injectiong Dependencies\n=======================\n\n-> Till now using @Component we have just instantiated the Bean class .\n\n-> If our Bean class contain instance variable then all of them will be set to their default values as soon as the bean object gets created  .\n\n-> So to inject values in them Spring provides us 2 annotations :\n\n-> @Value and @Autowired \n\n\nThe @Value Annotation\n=====================\n\n-> @VAlue is a core annotation in SPring that is primarily used for assigning default values to instance varaibles and method parameters .\n\n-> It also offers developers to inject values from property files into the class members .\n\n-> Syntax\n------------\n\n@Value ( \" value to be injected \" )\n\nWe can write @Value at the :\n\n-> field level   ( instance variable )  --> $1-Annot-DIEx-1\n\n-> method level  (Working of setter) --> $2 Annot-DIEx-2\n\n-> along with the arguement of the method or constructor .\n\n\n3 important Points About Suing @Value With Constructor\n------------------------------------------------------------------------\n\n1. If we are using @Component to create bean and constructor of the class is parametrized and accepts primitive types of arguements then we have to compulsorily use @Value annotation .\n\n2. All @Value() annotation must be used with constructor arguement only , that is , Spring does not allow us to use @Value() annotation at the top of constructor like it allow for methods .\n\n3. The @Value annotation has to be used with every parameter of the constructor .\n\n\n\nIntroduction Properties File\n=========================\n\n-> A properties file in Spring is a configuration file used to store application settings, configuration parameters, and other key-value pairs .\n\n-> These properties can be separated from the application code , making it easier manage configuration across different environments .\n\n-> The properties file typically has a .properties extension and is a simple text file .\n\n\nSyntax\n---------\n\n@Value ( \" $ { key } \" )\n\nex - In properties file\n-> student.name=Amit\n\n- In Component class\n-> @Value ( \" $ { student.name } \" )\n\nThe @PropertySource Annotation \n----------------------------------------\n\nWe use @PropertySource annotation in our @Configuration class and has the following syntax .\n\nSyntax\n---------\n\n-> @PropertySource ( \" classpath : < path to the property file > \" )\n\n-> If you forget to define a property in the properties file, Spring can inject the placeholder itself as a literal String rather than throwing an error, depending on how the placeholder is configured.\n\n-> To avoid this we can give default value inside the @Value palceholder using colon : .",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
