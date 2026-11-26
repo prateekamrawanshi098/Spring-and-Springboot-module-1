@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "T-1hsYo5AU2YqXHeXoqno",
+      "type": "text",
+      "x": 122,
+      "y": 112,
+      "width": 523,
+      "height": 1975,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1620644853,
+      "version": 1893,
+      "versionNonce": 2121788571,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795716202566,
+      "link": null,
+      "locked": false,
+      "text": "Creating Multiple Singleton Bean\n=============================\n\n-> In Spring , each @Component annotated class is\ntypically managed as a singleton bean , meaning that\nonly instance of the bean is created and shared\nacross the application context .\n\n-> However , if we want to create multiple singleton\nbeans of the same bean class with different values ,\nwe can achieve this by defining the beans explicitly\nin a configuration class using the @Bean annotation\n.\n\n-> If we use method name in @Bean same as class\nname with first letter small and we use both @Bean\nand @Component then the preferencec will be given\nto @Bean method @Bean will override the\n@Componet registration .\n\n\n\nIntroduction to SpEL\n====================\n\n-> Spring Expression Language (SpEL) is a powerful\nand flexible expression language integrated within\nthe Spring Framework .\n\n-> It provided a way to dynamically query and\nmanipulate objects at runtime , similar to how we\nmight use expressions in languages like javascript .\n\n-> SpEL is used in various parts of Spring , such as\n@Value or Spring configuration and even in spring\nsecurity .\n\nKey features Of SpEL\n----------------------------\n\n-> Access bean properties dynamically\n\n-> Call methods\n\n-> Perform arithmetic or logical operations\n\n-> Access environment properties \n\n-> Use conditional logic\n\n-> Handling Collections\n\n-> Combine all of the above inside annotation like\n@Value, @PreAuthorize, etc .\n\nSyntax\n---------\n\n@Value(\"#{...}\")\n\n-> In Spring SpEL, the syntax to access a static\nvariable or static method is:\n\nT(fully_qualified_class_name).static_member\n\n\n-> using SpEL with the @Value annotation to access\nanother Spring bean and call its method.\n\nGeneral syntax:\n\n@Value(\"#{beanName.methodName(arguments)}\")\n\n\n-> SpEL – Object Creation using @Value\n\nSyntax:\n\n@Value(\"#{new package.ClassName()}\")",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Creating Multiple Singleton Bean\n=============================\n\n-> In Spring , each @Component annotated class is typically managed as a singleton bean , meaning that only instance of the bean is created and shared across the application context .\n\n-> However , if we want to create multiple singleton beans of the same bean class with different values , we can achieve this by defining the beans explicitly in a configuration class using the @Bean annotation .\n\n-> If we use method name in @Bean same as class name with first letter small and we use both @Bean and @Component then the preferencec will be given to @Bean method @Bean will override the @Componet registration .\n\n\n\nIntroduction to SpEL\n====================\n\n-> Spring Expression Language (SpEL) is a powerful and flexible expression language integrated within the Spring Framework .\n\n-> It provided a way to dynamically query and manipulate objects at runtime , similar to how we might use expressions in languages like javascript .\n\n-> SpEL is used in various parts of Spring , such as @Value or Spring configuration and even in spring security .\n\nKey features Of SpEL\n----------------------------\n\n-> Access bean properties dynamically\n\n-> Call methods\n\n-> Perform arithmetic or logical operations\n\n-> Access environment properties \n\n-> Use conditional logic\n\n-> Handling Collections\n\n-> Combine all of the above inside annotation like @Value, @PreAuthorize, etc .\n\nSyntax\n---------\n\n@Value(\"#{...}\")\n\n-> In Spring SpEL, the syntax to access a static variable or static method is:\n\nT(fully_qualified_class_name).static_member\n\n\n-> using SpEL with the @Value annotation to access another Spring bean and call its method.\n\nGeneral syntax:\n\n@Value(\"#{beanName.methodName(arguments)}\")\n\n\n-> SpEL – Object Creation using @Value\n\nSyntax:\n\n@Value(\"#{new package.ClassName()}\")",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
