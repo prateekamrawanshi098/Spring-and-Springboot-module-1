@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "e7zaMpCVw--iXLSuod25g",
+      "type": "text",
+      "x": 43,
+      "y": 109,
+      "width": 564,
+      "height": 2825,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1825812076,
+      "version": 1264,
+      "versionNonce": 1793479636,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795798616264,
+      "link": null,
+      "locked": false,
+      "text": "How to Perform DI with @Bean\n============================\n\n-> As mentioned previously that if instead of\n@Component we are creating the target bean using\n@Bean then Spring will not perform dependency injection\nautomatically .\n\n-> Rather we as a programmer will have to pass the\ndependent object into the target object either through\nits constructor setter method  .\n\n\n\nCalling One @Bean Method from Another\n=====================================\nExample:\n@Bean\npublic Car car() {\n    return new Car(\"BMW\");\n}\n\n@Bean\npublic Person person() {\n    return new Person(\"Amit\", car());\n}\n\n\nExplanation:\n----------------\n\n-> In a full @Configuration class, Spring uses a CGLIB\nproxy to intercept calls between @Bean methods.\n\n-> When car() is called inside person(), Spring checks the\ncontainer for the existing car bean.\n\n-> If it already exists, Spring returns the same singleton\nobject.\n\n-> A second Car object is not created.\n\n\n@Bean\npublic Car car() {\n    return new Car(\"BMW\");\n}\n\n@Bean\npublic Person person(Car c) {\n    return new Person(\"Amit\", c);\n}\n\n\nExplanation:\n1. Spring creates the Car bean using car().\n\n2. Spring identifies the Car parameter in person().\n\n3. Spring searches the container for a matching Car \nbean.\n\n4. The existing Car bean is injected into the person()\nmethod.\n\n5. The Person bean is created.\n\nImportant Points:\n----------------------------\n\n-> @Bean method parameters are automatically resolved\nby Spring.\n\n-> Explicit @Autowired is not required on these\nparameters .\n\n-> The same Car singleton bean is injected; no second\nCar object is created.\n\n->Remember: This is called Dependency Injection through\n@Bean method parameters.\n\n\n-> @Bean method parameters are automatically resolved\nby Spring from the container. This is called Dependency\nInjection using factory method parameters.\n\nThis second approach is generally cleaner and avoids\ndirectly calling another @Bean method.\n\n\n\n\nLazy Initialization \n=================\n\n-> By default , Spring performs eager initialization of\nsingleton beans when the application context is loaded .\n\n-> However , by enabling lazy initialization , a bean can be\ncreated only when it's requested .\n\n-> To achieve lazy initialization in Spring , we can use\nthe @Lazy annotaion .\n\n-> This can be applied at both the class level and the\nmethod level ( for @Bean methods ) .\n\n-> When we annotate a component with @Lazy, then\nSpring will delay the creation of that bean until it is\nfirst requested .\n\n-> The term requested means injected or accessed .",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "How to Perform DI with @Bean\n============================\n\n-> As mentioned previously that if instead of @Component we are creating the target bean using @Bean then Spring will not perform dependency injection automatically .\n\n-> Rather we as a programmer will have to pass the dependent object into the target object either through its constructor setter method  .\n\n\n\nCalling One @Bean Method from Another\n=====================================\nExample:\n@Bean\npublic Car car() {\n    return new Car(\"BMW\");\n}\n\n@Bean\npublic Person person() {\n    return new Person(\"Amit\", car());\n}\n\n\nExplanation:\n----------------\n\n-> In a full @Configuration class, Spring uses a CGLIB proxy to intercept calls between @Bean methods.\n\n-> When car() is called inside person(), Spring checks the container for the existing car bean.\n\n-> If it already exists, Spring returns the same singleton object.\n\n-> A second Car object is not created.\n\n\n@Bean\npublic Car car() {\n    return new Car(\"BMW\");\n}\n\n@Bean\npublic Person person(Car c) {\n    return new Person(\"Amit\", c);\n}\n\n\nExplanation:\n1. Spring creates the Car bean using car().\n\n2. Spring identifies the Car parameter in person().\n\n3. Spring searches the container for a matching Car \nbean.\n\n4. The existing Car bean is injected into the person() method.\n\n5. The Person bean is created.\n\nImportant Points:\n----------------------------\n\n-> @Bean method parameters are automatically resolved by Spring.\n\n-> Explicit @Autowired is not required on these parameters .\n\n-> The same Car singleton bean is injected; no second Car object is created.\n\n->Remember: This is called Dependency Injection through @Bean method parameters.\n\n\n-> @Bean method parameters are automatically resolved by Spring from the container. This is called Dependency Injection using factory method parameters.\n\nThis second approach is generally cleaner and avoids directly calling another @Bean method.\n\n\n\n\nLazy Initialization \n=================\n\n-> By default , Spring performs eager initialization of singleton beans when the application context is loaded .\n\n-> However , by enabling lazy initialization , a bean can be created only when it's requested .\n\n-> To achieve lazy initialization in Spring , we can use the @Lazy annotaion .\n\n-> This can be applied at both the class level and the method level ( for @Bean methods ) .\n\n-> When we annotate a component with @Lazy, then Spring will delay the creation of that bean until it is first requested .\n\n-> The term requested means injected or accessed .",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
