@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "mpnGPJJgpLkqYHhFNGcgJ",
+      "type": "text",
+      "x": 34,
+      "y": 128,
+      "width": 545,
+      "height": 3550,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1355613088,
+      "version": 4913,
+      "versionNonce": 1238274656,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1795768544038,
+      "link": null,
+      "locked": false,
+      "text": "The Autowired Annotation\n========================\n\n-> The @Autowired annotation in Spring is used for\ndependency injection .\n\n-> It allows Spring to automatically resolve and inject\nthe dependent beans into the target bean .              \n\n-> When Spring scans the code anb finds @Autowired\nannotation , it identifies the dependencies and\nautomatically attempts to find the corresponding\nbeans in its application context .\n\n->Three things can happen here :\n\n  1. If it finds a single matching bean , it injects into\nthe target class .\n\n  2. If it finds multiple macthing beans , it consider it\nan ambiguity , and we must provide additional qualifiers\nto resolve it .\n\n  3. If it could not find any matching bean then it will\nthrow the UnsatisfiedDependencyException .\n\n\n-> It is recommended to avoid field injecton thus we\nmust use setter method  for dependency injection .\n\n-> method can be of any name and is associated with\n@Autowired annotation .\n\n\n\nConstructor Injection\n====================\n\n-> Constructor injection uses the constructor to\ninject the dependency on any Spring-managed bean .\n\n-> Constructor injection is considered to be best\nbecause it lets us create immutatble components as\nthe dependecies are usually unchanged after\nconstructor initialization .\n\n-> Also if our dependent bean has been declared as\nfinal in target class then only constructor is the way\nto perform DI .\n\n\nFew imp points about Constructor Injection\n-------------------------------------------------------\n\n-> From Spring 4.3, if a class has single constructor ,\nthen its not required to be annotated with\n@Autowired as bean will always be initialized with this\nconstructor for dependency injection .\n\n-> If we have multiple constructors and we have not\nused the @Autowired with any of them then Spring will\ntry to use the non-parametrized constructor to create\nbean .\n\n-> If all the constructor are parametrized then we\nmust designate any one constructor with the\n@Autowired otherwise Spring will throw the exception\ncalled BeanCreationDefinition .\n\n-> If all the constructor are parametrized and we\ndesignate all constructor with the @Autowired then\nSpring will throw BeanDefinitionException .\n\n-> If we want to designate all the constructors with\nthe @Autowired annotation then we must compulsorily\nset required=false as attribute in @Autowired .\n\n-> This will not create any ambiguity and Spring will\nintelligently decide which constructor to call .\n\n-> The selected constructor will be the one with\nhighest number of dependecies .\n\n\n\nQ. Can we create Car bean using @Bean and then get\nit injected in the Person bean .\n\nA. Yes, we can create the Car bean using @Bean and\nthen get it injected in Person bean using @Autowired .\n\n\n\n\nQ. What if we have multiple Car beans ? How will Spring\ndecide which one to inject in Person ?\n\nA. If we have multiple car beans then by default Spring\nwill not be able to pick up any particular bean for\ninjection .\n\nAs a result it will throw\nNoUniqueBeanDefinitionException .\n\nSolution :\n\nWe have 3 solutions for this :\n\n1. Provide same name to the target bean constructor\nparameter as the @Bean name . But it works in version\nprior to Spring 6.1 . --> $5-DIAnnot-Ex-5\n\n2. Use @Qualifier in target bean constructor to\nprovide same name as @Bean . -->$6-DIAnnot-Ex-6\n\n-> In Spring , the @Qualifier annotation used to\nresolve the amiguity that arises when there are\nmultiple beans of the same type available in the Spring\ncontainer .\n\n-> It helps in specifying which particular bean should be\ninjected when there are multiple candidates that could\nbe autowired .\n\n3. Use @Primary \n\n-> In Spring, the @Primary annotation is used to\nindicate that a specific bean should be given\npreference when there are multiple beans of the same\ntype available for autowiring .\n\n-> When we have multiple beans of the same type and\nwe don't use @Qualifier to specify which one should be\ninjected , then Spring will automatically choose the\nbean marked with @Primary .\n\n-> We also can use @Primary with other Spring\nannotation besides @Bean, such as @Component ,\n@Service , @repository, or @Controller .\n\n-> If you use both @Qualifier and @Primary, @Qualifier\ngets priority over @Primary.",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "The Autowired Annotation\n========================\n\n-> The @Autowired annotation in Spring is used for dependency injection .\n\n-> It allows Spring to automatically resolve and inject the dependent beans into the target bean .                                                                                              \n\n-> When Spring scans the code anb finds @Autowired annotation , it identifies the dependencies and automatically attempts to find the corresponding beans in its application context .\n\n->Three things can happen here :\n\n  1. If it finds a single matching bean , it injects into the target class .\n\n  2. If it finds multiple macthing beans , it consider it an ambiguity , and we must provide additional qualifiers to resolve it .\n\n  3. If it could not find any matching bean then it will throw the UnsatisfiedDependencyException .\n\n\n-> It is recommended to avoid field injecton thus we must use setter method  for dependency injection .\n\n-> method can be of any name and is associated with @Autowired annotation .\n\n\n\nConstructor Injection\n====================\n\n-> Constructor injection uses the constructor to inject the dependency on any Spring-managed bean .\n\n-> Constructor injection is considered to be best because it lets us create immutatble components as the dependecies are usually unchanged after constructor initialization .\n\n-> Also if our dependent bean has been declared as final in target class then only constructor is the way to perform DI .\n\n\nFew imp points about Constructor Injection\n-------------------------------------------------------\n\n-> From Spring 4.3, if a class has single constructor , then its not required to be annotated with @Autowired as bean will always be initialized with this constructor for dependency injection .\n\n-> If we have multiple constructors and we have not used the @Autowired with any of them then Spring will try to use the non-parametrized constructor to create bean .\n\n-> If all the constructor are parametrized then we must designate any one constructor with the @Autowired otherwise Spring will throw the exception called BeanCreationDefinition .\n\n-> If all the constructor are parametrized and we designate all constructor with the @Autowired then Spring will throw BeanDefinitionException .\n\n-> If we want to designate all the constructors with the @Autowired annotation then we must compulsorily set required=false as attribute in @Autowired .\n\n-> This will not create any ambiguity and Spring will intelligently decide which constructor to call .\n\n-> The selected constructor will be the one with highest number of dependecies .\n\n\n\nQ. Can we create Car bean using @Bean and then get it injected in the Person bean .\n\nA. Yes, we can create the Car bean using @Bean and then get it injected in Person bean using @Autowired .\n\n\n\n\nQ. What if we have multiple Car beans ? How will Spring decide which one to inject in Person ?\n\nA. If we have multiple car beans then by default Spring will not be able to pick up any particular bean for injection .\n\nAs a result it will throw NoUniqueBeanDefinitionException .\n\nSolution :\n\nWe have 3 solutions for this :\n\n1. Provide same name to the target bean constructor parameter as the @Bean name . But it works in version prior to Spring 6.1 . --> $5-DIAnnot-Ex-5\n\n2. Use @Qualifier in target bean constructor to provide same name as @Bean . -->$6-DIAnnot-Ex-6\n\n-> In Spring , the @Qualifier annotation used to resolve the amiguity that arises when there are multiple beans of the same type available in the Spring container .\n\n-> It helps in specifying which particular bean should be injected when there are multiple candidates that could be autowired .\n\n3. Use @Primary \n\n-> In Spring, the @Primary annotation is used to indicate that a specific bean should be given preference when there are multiple beans of the same type available for autowiring .\n\n-> When we have multiple beans of the same type and we don't use @Qualifier to specify which one should be injected , then Spring will automatically choose the bean marked with @Primary .\n\n-> We also can use @Primary with other Spring annotation besides @Bean, such as @Component , @Service , @repository, or @Controller .\n\n-> If you use both @Qualifier and @Primary, @Qualifier gets priority over @Primary.",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
