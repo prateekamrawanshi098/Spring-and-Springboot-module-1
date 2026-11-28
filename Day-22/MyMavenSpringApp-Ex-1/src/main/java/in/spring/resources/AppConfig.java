@@ -1,0 +1,10 @@
+package in.spring.resources;
+
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan(basePackages="in.spring.beans")
+public class AppConfig {
+
+}
