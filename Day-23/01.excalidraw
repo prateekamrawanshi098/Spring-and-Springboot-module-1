@@ -1,0 +1,189 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "rlaRBCp8mPvilOMJpjDGz",
+      "type": "text",
+      "x": 365.4000015258789,
+      "y": 129.40000915527344,
+      "width": 513.1387214660645,
+      "height": 5850,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 1244535726,
+      "version": 6973,
+      "versionNonce": 61505262,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796105042181,
+      "link": null,
+      "locked": false,
+      "text": "Spring Boot\n===========\n\n-> Spring is a powerful java framework that helps us\nbuild enterprise application by providing core\nfeatures like IOC , Dependency Injection, Data\nAccess etc .\n\n-> But ... it comes with a lot of manual setup and\nconfiguration .\n\n-> for example :\n\n--> configure bean in XML .\n--> Create Java Config manually\n--> Setup Component Scanning \n--> Create the container \n--> Set up database connection manually \n\n-> So ,Spring is powerful , but Spring requires a lot\nof boilerplate .\n\n-> As Application becomes larger , these\ncofigurations keep increasing .\n\n   More configuration - More properties , files , and\nsettings to manage .\n\n\n\n   More Setup - Additional setup required across\nenvironments\n\n\n\n   More Development Time - Takes longer to get\nthings up and running .\n\n\n\n   More Possibility of Configuration Errors - Higher\nchances of misconfiguration , leading to runtime\nissues .\n\n A traditional Spring Application\n------------------------------------------\n\n1. Create Maven Project - Use Maven to create a\nnew java project .\n\n2. Add Spring dependency - Add required spring\ndependency in pom.xml .\n\n3. Create Bean Classes - Create your POJO / bean\nclasses that will be managed by Spring .\n\n4. Create Configuration - Create a configuration\nclass and define beans ( using @Bean or component\nscan ) . \n\n5. Configure Component Scanning - Enable component\nscanning to let Spring find and register beans .\n\n6. Configure properties - Configure application\nproperties if required .\n\n7. Create ApplicationContext - Create the Spring\ncontainer ( ApplicationContext to load the\nconfiguration . )\n\n8. Run Application - Run the application and get\neverything wired up ! .\n\n-> For simple application , this is manageable .\n\n-> But imagine doing this for every web application\nlike ecommerce, finteck , edteck .\n\n-> Suppose we want to create : Spring Web\nApplication :\n\n1. Depenedencies - Add Spring MVC and other\nrequired dependencies in pom.xml .\n\n2. Web Application Setup - Set up the web\napplication structure . (e.g. web.xml or Servlet 3.0+\nconfig)\n\n3. Configuration - Define configuration classes ( e.g.\n@EnableWebMvc , bean definition etc . )\n\n4. DispatcherServlet - Configure and register\nDispatcherServlet the front controller .\n\n5. Tomcat - Deploy the applicationon on a servlet\ncontainer ( like Tomcat ) .\n\n6. Spring MVC - Set up Spring MVC ( controller , view\nresolver , component scanning , etc ) .\n\n-> Spring boot provide sensible defaults and reduce\nthis configuration .\n\n-> Spring is built on top of Spring Framework - but\nits goal is simple : \n\n-> It make Spring applications easy to configure ,\nrun , and deploy . \n\n-> It's not a replacement for Spring .\n\n-> It's like a smart assistant that automatically\nconfigures Spring for you .\n\nIntroduction To Spring Boot \n===========================\n\n-> In simple words we can say that Spring Boot is\nlike a shortcut to get things done faster .\n\n-> That's because it provides pre-configuration\nsettings , so we don't have to do all manual work .\n\n-> Spring Boot is technically not a framework itself\nbut a toolset built on top of the Spring Framework\n. \n\n-> The Spring framework is the core framework,\nwhile Spring Boot is more of an enhancement that\nsimlifies using Spring .\n\n-> Frameworks are about providing core structures\nto build an application , while Spring Boot is more of\na booster or enhancer for the Spring Framework .\n\n-> For ex - dependency injection , transaction\nmanagement , etc are still actually provided by\nSpring but Spring Boot makes using these features\neasier by adding tools and defaults .\n\n-> In Spring Boot the Boot refers to rapidly\ninitiating a Spring application by handling all the\nessentials setups and configuration automatically .\n\nPrimary Advantages of Spring Boot are :\n\n-> AutoConfiguration\n\n-> Spring Boot Starter Dependencies \n\n-> Embedded Servers\n\nAutoConfiguration \n------------------------\n\n-> Spring boot automatically configures various\ncomponents ( like Bean classes , databases ,\nsecurity , etc . ) based on the dependecnies in our\nproject .\n\n-> For example : If we add a JDBC dependency ,\nthen Spring Boot will automatically configure a data\nsource bean to connect to the database  .\n\n-> This reduces the need for complex manual\nconfiguration , making development faster and easier\n.\n\n\nSpring Boot Starter Dependencies\n-------------------------------------------\n\n-> A starter is a convenient dependency descriptor\nthat brings together all the dependencies commonly\nneeded for a particular type of application .\n\n-> For example - spring-boot-starter-web includes all\ndependencies needed to build a web aplication,\nreducing the complexity of managing individual\nlibraries .\n\n\n\nEmbedded Servers\n------------------------\n\nTraditionally\n---------------\n\nApplication  - Develop web app and package it as a\nWAR file .\n\nDeploy to - Copy the WAR file to the server's\ndeployment directory .\n\nExternal Tomcat - The external Tomcat server\npicks up and deploys the application .\n\nRun - Start Tomcat and access your app in the\nbrowser .\n\n-> Spring Boot comes with embedded servers ( like\nToicat , Jetty etc )\n\n-> This means we don't neet to install or configure\nan external web server ; our appliction can run as\nstandalone app , which simplifies deployment .\n\n-> There are several ways to develop Spring Boot\napplication :\n\n-> Using Spring Initializr\n-> Suing IDE\n-> Using Maven/Gradle\n-> Using CLI\n-> Using Dokcer\n-> Using Jhipster\n-> Suing GitHub Repositories\n\n\nSpring Initializr\n-------------------\n\n-> Spring Initializr is a web-based tool for quickly\nbootstrapping a spring boot project with\ndependencies, packaging , and more .\n\n-> It provides a user-friendly interface for selecting\nthe language , build system, dependencies , and\nproject configuration to suit our specific needs .\n\n-> Once the selections are made , Spring Initializr\ngenerates a complete, ready-to-run Spring Boot\napplication that we can download as a ZIP file .",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Spring Boot\n===========\n\n-> Spring is a powerful java framework that helps us build enterprise application by providing core features like IOC , Dependency Injection, Data Access etc .\n\n-> But ... it comes with a lot of manual setup and configuration .\n\n-> for example :\n\n--> configure bean in XML .\n--> Create Java Config manually\n--> Setup Component Scanning \n--> Create the container \n--> Set up database connection manually \n\n-> So ,Spring is powerful , but Spring requires a lot of boilerplate .\n\n-> As Application becomes larger , these cofigurations keep increasing .\n\n   More configuration - More properties , files , and settings to manage .\n\n\n\n   More Setup - Additional setup required across environments\n\n\n\n   More Development Time - Takes longer to get things up and running .\n\n\n\n   More Possibility of Configuration Errors - Higher chances of misconfiguration , leading to runtime issues .\n\n A traditional Spring Application\n------------------------------------------\n\n1. Create Maven Project - Use Maven to create a new java project .\n\n2. Add Spring dependency - Add required spring dependency in pom.xml .\n\n3. Create Bean Classes - Create your POJO / bean classes that will be managed by Spring .\n\n4. Create Configuration - Create a configuration class and define beans ( using @Bean or component scan ) . \n\n5. Configure Component Scanning - Enable component scanning to let Spring find and register beans .\n\n6. Configure properties - Configure application properties if required .\n\n7. Create ApplicationContext - Create the Spring container ( ApplicationContext to load the configuration . )\n\n8. Run Application - Run the application and get everything wired up ! .\n\n-> For simple application , this is manageable .\n\n-> But imagine doing this for every web application like ecommerce, finteck , edteck .\n\n-> Suppose we want to create : Spring Web Application :\n\n1. Depenedencies - Add Spring MVC and other required dependencies in pom.xml .\n\n2. Web Application Setup - Set up the web application structure . (e.g. web.xml or Servlet 3.0+ config)\n\n3. Configuration - Define configuration classes ( e.g. @EnableWebMvc , bean definition etc . )\n\n4. DispatcherServlet - Configure and register DispatcherServlet the front controller .\n\n5. Tomcat - Deploy the applicationon on a servlet container ( like Tomcat ) .\n\n6. Spring MVC - Set up Spring MVC ( controller , view resolver , component scanning , etc ) .\n\n-> Spring boot provide sensible defaults and reduce this configuration .\n\n-> Spring is built on top of Spring Framework - but its goal is simple : \n\n-> It make Spring applications easy to configure , run , and deploy . \n\n-> It's not a replacement for Spring .\n\n-> It's like a smart assistant that automatically configures Spring for you .\n\nIntroduction To Spring Boot \n===========================\n\n-> In simple words we can say that Spring Boot is like a shortcut to get things done faster .\n\n-> That's because it provides pre-configuration settings , so we don't have to do all manual work .\n\n-> Spring Boot is technically not a framework itself but a toolset built on top of the Spring Framework . \n\n-> The Spring framework is the core framework, while Spring Boot is more of an enhancement that simlifies using Spring .\n\n-> Frameworks are about providing core structures to build an application , while Spring Boot is more of a booster or enhancer for the Spring Framework .\n\n-> For ex - dependency injection , transaction management , etc are still actually provided by Spring but Spring Boot makes using these features easier by adding tools and defaults .\n\n-> In Spring Boot the Boot refers to rapidly initiating a Spring application by handling all the essentials setups and configuration automatically .\n\nPrimary Advantages of Spring Boot are :\n\n-> AutoConfiguration\n\n-> Spring Boot Starter Dependencies \n\n-> Embedded Servers\n\nAutoConfiguration \n------------------------\n\n-> Spring boot automatically configures various components ( like Bean classes , databases , security , etc . ) based on the dependecnies in our project .\n\n-> For example : If we add a JDBC dependency , then Spring Boot will automatically configure a data source bean to connect to the database  .\n\n-> This reduces the need for complex manual configuration , making development faster and easier .\n\n\nSpring Boot Starter Dependencies\n-------------------------------------------\n\n-> A starter is a convenient dependency descriptor that brings together all the dependencies commonly needed for a particular type of application .\n\n-> For example - spring-boot-starter-web includes all dependencies needed to build a web aplication, reducing the complexity of managing individual libraries .\n\n\n\nEmbedded Servers\n------------------------\n\nTraditionally\n---------------\n\nApplication  - Develop web app and package it as a WAR file .\n\nDeploy to - Copy the WAR file to the server's deployment directory .\n\nExternal Tomcat - The external Tomcat server picks up and deploys the application .\n\nRun - Start Tomcat and access your app in the browser .\n\n-> Spring Boot comes with embedded servers ( like Toicat , Jetty etc )\n\n-> This means we don't neet to install or configure an external web server ; our appliction can run as standalone app , which simplifies deployment .\n\n-> There are several ways to develop Spring Boot application :\n\n-> Using Spring Initializr\n-> Suing IDE\n-> Using Maven/Gradle\n-> Using CLI\n-> Using Dokcer\n-> Using Jhipster\n-> Suing GitHub Repositories\n\n\nSpring Initializr\n-------------------\n\n-> Spring Initializr is a web-based tool for quickly bootstrapping a spring boot project with dependencies, packaging , and more .\n\n-> It provides a user-friendly interface for selecting the language , build system, dependencies , and project configuration to suit our specific needs .\n\n-> Once the selections are made , Spring Initializr generates a complete, ready-to-run Spring Boot application that we can download as a ZIP file .",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "Kmi5dU0ZTo36R5E013jZv",
+      "type": "arrow",
+      "x": 417.40000915527344,
+      "y": 810.6000061035156,
+      "width": 0.79998779296875,
+      "height": 57.80000305175781,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1893102510,
+      "version": 42,
+      "versionNonce": 1955580654,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796100520838,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -0.79998779296875,
+          57.80000305175781
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "TtH4X6vVHfBDYEJuP-28k",
+      "type": "arrow",
+      "x": 419,
+      "y": 933.8000183105469,
+      "width": 1.5999908447265625,
+      "height": 56.199981689453125,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a4",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1114914094,
+      "version": 30,
+      "versionNonce": 1428500206,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796100528636,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -1.5999908447265625,
+          56.199981689453125
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "pKM6OcxMUt5LhP5Fi_gt1",
+      "type": "arrow",
+      "x": 418.1999969482422,
+      "y": 1061,
+      "width": 0,
+      "height": 58.000030517578125,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a5",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1006850226,
+      "version": 38,
+      "versionNonce": 103772206,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796100538535,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          58.000030517578125
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
