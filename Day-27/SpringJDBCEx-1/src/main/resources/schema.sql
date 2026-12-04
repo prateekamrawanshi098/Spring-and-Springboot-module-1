@@ -1,0 +1,5 @@
+CREATE TABLE STUDENTS(
+	roll INTEGER,
+	name VARCHAR(20),
+	per DOUBLE
+);
