@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "LFl2BVVYK60F_EzsQt8gA",
+      "type": "text",
+      "x": 133.60000610351562,
+      "y": 140.60000610351562,
+      "width": 539.5792922973633,
+      "height": 2750,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 2126378970,
+      "version": 3490,
+      "versionNonce": 983088902,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796454260554,
+      "link": null,
+      "locked": false,
+      "text": "Important Point\n===============\n\n-> In a Spring Boot Application , we should not decalre\nevery class as a Spring managed bean .\n\n-> That means not every class in our code should be\ndeclared with @Component or @bean or any other such\nannotation .\n\nThen How To Decide ?\n----------------------------\n\n-> Whether we should make a class a Spring-managed\nbean depends on how the class is used within our\napplication .\n\n-> We should make a class a Spring-managed bean if it\nneed to benefits from the Spring Framework's features\n, such as dependency injection, lifecycle management ,\nor cross-cutting concerns like transactions and\nsecurity .\n\nClasses Which Should Be Managed By Spring\n---------------------------------------------------------\n\n-> Business Logic or Sevice Classes \n----------------------------------------------\n\n---> If our class reperesents a service or a component\nthat contains business logic (e.g., a class that\nprocesses data , performs calculations , or manages\nworkflows ), it should typically be a Spring-managed\nbean .\n\n---> This type of classes often interacts with other\nbean ( e.g., repositories , external services ) via\ndependency injection , which Spring provides .\n\n\n-> Data Access or Repository Classes :\n------------------------------------------------\n\n---> If our clas deals with data access ( e.g.,\ninteracting with database via Spring JDBC or JPA ) ,\nit should be a Spring-managed bean ( annoatated with\n@Repository ) .\n\n---> Spring manages transactions , exception handling ,\nand persistence contexts for these classes , so they\nbenefit greatly from being managed by Spring .\n\n\n\n-> Configuration or filter Classes :\n-------------------------------------------\n\n---> If our class is used to define application-wide\nfunctionality ( e.g., security filters , custom exception\nhandling )  it should be a Spring managed bean .\n\n---> This allows Spring to inject dependencies or apply\nconfigurations automatically .\n\n\nClasses Not to be Managed By Spring \n----------------------------------------------\n\n-> Simple Data Model  :\n------------------------------\n\n---> If we have a POJO which is simply a data model\ni.e it is used solely for transferring data , it doesn't\nneed to be managed by Spring .\n\n---> These are usually basic objects with no complex\nbehavoir or dependencies .\n\n\n-> Helper Classes Without Dependencies :\n----------------------------------------------------\n\n---> If our class is a simple helper class (e.eg./ utility\nfor string manipulation or basic formatting and doesn't\nrely on other Spring beans or features , it doesn't\nneed to be managed by Spring ) .\n\n\nFinal summary\n-------------------\n\nMake a class a Spring bean if it :\n-------------------------------------------\n\n-> Needs dependency injection ( @Autowired )\n-> Has a lifecycle ( init / destroy )\n-> Is a service , repository , controller , filter , global\nexception handler or configuration class .\n-> Needs to be sharaed across the app ( singleton by\ndefault ) .\n\n\nDo NOT make it a Spring bean if it :\n-----------------------------------------------\n\n-> Is a POJO/data carrier ( DTO , entity etc ) \n-> Is stateless utility/helper\n-> Is instantiated frequently with different data \n-> Doesn't need Spring features \n",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Important Point\n===============\n\n-> In a Spring Boot Application , we should not decalre every class as a Spring managed bean .\n\n-> That means not every class in our code should be declared with @Component or @bean or any other such annotation .\n\nThen How To Decide ?\n----------------------------\n\n-> Whether we should make a class a Spring-managed bean depends on how the class is used within our application .\n\n-> We should make a class a Spring-managed bean if it need to benefits from the Spring Framework's features , such as dependency injection, lifecycle management , or cross-cutting concerns like transactions and security .\n\nClasses Which Should Be Managed By Spring\n---------------------------------------------------------\n\n-> Business Logic or Sevice Classes \n----------------------------------------------\n\n---> If our class reperesents a service or a component that contains business logic (e.g., a class that processes data , performs calculations , or manages workflows ), it should typically be a Spring-managed bean .\n\n---> This type of classes often interacts with other bean ( e.g., repositories , external services ) via dependency injection , which Spring provides .\n\n\n-> Data Access or Repository Classes :\n------------------------------------------------\n\n---> If our clas deals with data access ( e.g., interacting with database via Spring JDBC or JPA ) , it should be a Spring-managed bean ( annoatated with @Repository ) .\n\n---> Spring manages transactions , exception handling , and persistence contexts for these classes , so they benefit greatly from being managed by Spring .\n\n\n\n-> Configuration or filter Classes :\n-------------------------------------------\n\n---> If our class is used to define application-wide functionality ( e.g., security filters , custom exception handling )  it should be a Spring managed bean .\n\n---> This allows Spring to inject dependencies or apply configurations automatically .\n\n\nClasses Not to be Managed By Spring \n----------------------------------------------\n\n-> Simple Data Model  :\n------------------------------\n\n---> If we have a POJO which is simply a data model i.e it is used solely for transferring data , it doesn't need to be managed by Spring .\n\n---> These are usually basic objects with no complex behavoir or dependencies .\n\n\n-> Helper Classes Without Dependencies :\n----------------------------------------------------\n\n---> If our class is a simple helper class (e.eg./ utility for string manipulation or basic formatting and doesn't rely on other Spring beans or features , it doesn't need to be managed by Spring ) .\n\n\nFinal summary\n-------------------\n\nMake a class a Spring bean if it :\n-------------------------------------------\n\n-> Needs dependency injection ( @Autowired )\n-> Has a lifecycle ( init / destroy )\n-> Is a service , repository , controller , filter , global exception handler or configuration class .\n-> Needs to be sharaed across the app ( singleton by default ) .\n\n\nDo NOT make it a Spring bean if it :\n-----------------------------------------------\n\n-> Is a POJO/data carrier ( DTO , entity etc ) \n-> Is stateless utility/helper\n-> Is instantiated frequently with different data \n-> Doesn't need Spring features \n",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
