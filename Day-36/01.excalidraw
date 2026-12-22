@@ -1,0 +1,1047 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "XhT8spwYqTbNoKvAPtVss",
+      "type": "text",
+      "x": 560.7999877929688,
+      "y": 102.59998321533203,
+      "width": 684.7394180297849,
+      "height": 8850,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1674561206,
+      "version": 4190,
+      "versionNonce": 400315519,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797959587149,
+      "link": null,
+      "locked": false,
+      "text": "Problem Statement\n=================\n\n-> Suppose the User entity contains :\n  --> id\n  --> name\n  --> email\n  --> password\n  --> address\n  --> age\n\n-> But client/front end only needs:\n  --> name\n  --> age \n\n-> Should we send complete entity ?\n\nSolution : Use DTO\n--------------------------\n\n-> A DTO (Data Transfer Object) is a simple data container class\nused only to carry data between :\n\n  --> controller -> service\n  --> Service -> Client (API response)\n  --> Service -> Service\n\n-> It does not :\n  --> represent database table \n  --> contain JPA annotations\n  --> have business logic\n  --> have database relationship\n\n-> It is just plan java class with fields + getters/setters .\n\n\nEntity\n=======\n\n-> An entity class represents a database table .\n\n-> It is managed by :\n  --> JPA\n  --> Hibernate \n  --> Spring Data JPA\n\n-> It contains:\n  --> @Entity\n  --> @Id\n  --> @Column\n  --> Relationships ( @OneToMany , @manyToOne , etc )\n  --> Persistence lifecycle ( managed by EntityManager )\n\n\nReal World Analogy\n------------------------\n\nEntity -> Your Adhar record in Government database .\n\n  --> Contains full information\n  --> Used by the backend (database)\n  --> Has annotations like @Entity , @Id\n  --> Not supposed to be directly exposed to the outside world .\n\n\nDTO -> The Adhar card you show to people .\n\n  --> Shows only selected fields .\n  --> Safe to share \n  --> Does not contains sensitive internal data .\n  --> Lightweight\n\n-> We never give entire government record ; we give a summary (DTO)\n.\n\n\n\nEntity Vs DTO\n--------------------\n\nEntity                                                DTO\n\n-> Represent DB table                    Transfers data across layers\n\n-> Stored in DB                             Not stored in DB\n\n-> Contains JPA annotations              Does contains annotations\n\n-> Can Have relationships                   Usually No \n\n-> Sometimes contains business logic     Never contains business logic\n\n-> Not safe to expose extrenally         Safe to expose\n\n-> Contains full data                        Selective data \n\n\n\nWhy do we Use DTO In Spring >\n----------------------------------------\n\n-> To return API responses \n\n-> To prevent exposing internal entity structure in API responses \n\n-> To improve performance ( select only required columns )\n\n-> To validate API inputs \n\n\nWhy do we Use Projection In Spring ?\n----------------------------------------------\n\n-> few fields required \n-> Read only view needed\n-> Quick solution required \n\n\n\n\nUsing JpaRepository\n===================\n\n-> JpaRepository is a key interface in Spring Data JPA .\n\n-> It extends the PaginationAndSortingRespository interface which\nitself extends the CrudRepository interface .\n\nSpring Data Repository interface \n------------------------------------------\n\nRepository\n\n\nCrudRepository\n\n\nPaginationAndSortingRepository\n\n\nJpaRespository\n\n\n\n-> JpaRepository provides a complete set of CRUD methods as well\nas methods for applying sorting and paging to our entities .\n\n\nSorting Using JPA\n----------------------\n\n-> Sorting in Spring Data JPA using JpaRepository is straightforward\nand can be accomplished by calling overloaded version of the method\nfindAll() .\n\n-> This method has the following declaration :\n\n    --> public List <E> findAll ( Sort ) ;\n\n\nWhat is Sort ?\n==============\n\n-> Sort is a class .\n\n-> Its available in the package org.springframework.data.domain.Sort .\n\n-> How do we create the object of Sort class ?\n---------------------------------------------------------\n\n-> To create the Sort object we can call its static method called\nby() which accepts property/field name as arguement and returns a\nSort object .\n\n  --> public static Sort by (String ... properties) ;\n\n\n\n\n\n# Projection vs DTO – Spring Data JPA\n\n## 1. Projection\n\n**Definition:** Projection is a Spring Data JPA feature used to\nretrieve only the required fields from an entity instead of fetching all\nentity fields.\n\n**Purpose:**\n- Fetch only required database columns.\n- Avoid unnecessary data retrieval.\n- Improve query efficiency.\n- Useful for simple read-only operations.\n\n**Example:**\n\nSuppose the User entity contains: `id, name, age, email`.\n\nWe only need `name` and `email`.\n\n**Projection Interface:**\n```java\npublic interface UserProjection {\n    String getName();\n    String getEmail();\n}\n```\n\n**Repository:**\n```java\npublic interface UserRepository extends JpaRepository<User,\nInteger> {\n    List<UserProjection> findAllProjectedBy();\n}\n```\n\nSpring Data JPA automatically provides the implementation of the\ninterface using a proxy.\n\n## 2. DTO (Data Transfer Object)\n\n**Definition:** DTO is a design pattern used to transfer data\nbetween different layers of an application or between the backend\nand client.\n\n**Purpose:**\n- Transfer only required data.\n- Hide sensitive entity fields.\n- Transform data before sending it to the client.\n- Maintain independent API request and response structures.\n- Combine data from multiple sources.\n\n**Example:**\n\n```java\npublic class UserDTO {\n\n    private String name;\n    private String email;\n    private int age;\n\n    public UserDTO(String name, String email, int age) {\n        this.name = name;\n        this.email = email;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public int getAge() {\n        return age;\n    }\n}\n```\n\n**JPQL Constructor Expression:**\n\n```java\n@Query(\"\"\"\n    SELECT new in.spring.databaseapp.dto.UserDTO(\n        u.name, u.email, u.age\n    )\n    FROM User u\n\"\"\")\nList<UserDTO> findAllUserDetails();\n```\n\nNote: JPQL constructor expressions require the fully qualified DTO\nclass name and a matching constructor.\n\n## 3. Difference Between Projection and DTO\n\n| Projection | DTO |\n|---|---|\n| Spring Data JPA feature | Design pattern |\n| Mainly used to fetch selected fields | Used to transfer data |\n| Commonly used in read operations | Used in read and write\noperations |\n| Interface-based projections supported | Usually a class or record |\n| Spring Data creates interface projection implementation | Developer\ndefines the DTO |\n| Useful for simple database queries | Useful for complex data\ntransformation |\n| Can be returned directly from a controller | Commonly used as API\nrequest/response |\n\n## 4. Can Projection Replace DTO?\n\nYes, Projection can replace DTO in many simple read-only scenarios,\nbut not in every situation.\n\n| Scenario | Recommended |\n|---|---|\n| Fetching selected database columns | Projection |\n| Simple read-only queries | Projection |\n| Complex API response | DTO |\n| POST request data | DTO |\n| Request validation | DTO |\n| Combining data from multiple sources | DTO |\n| Custom data transformation | DTO |\n\n## 5. Application Flow\n\n**Simple read operation:**\n\nDatabase → Repository → Projection → Client\n\n**Complex API response:**\n\nDatabase → Repository → Service → Entity-to-DTO Mapping →\nController → Client\n\n## 6. Important Interview Points\n\n1. Projection is a Spring Data JPA feature, whereas DTO is a design\npattern.\n2. Projection is mainly used to fetch selected fields from the\ndatabase.\n3. DTO is used to transfer data between application layers and\nclients.\n4. Interface-based projections are implemented automatically by\nSpring Data JPA using proxies.\n5. DTO provides more flexibility for data transformation and API\ncontract management.\n6. Projection can be returned directly as a REST API response, but\nDTO is often preferred for complex APIs.\n7. DTO does not have to be a JPA entity.\n8. DTO and class-based Projection can overlap. A DTO returned\nthrough a JPQL constructor expression is also called a class-based\nprojection.\n\n## 7. Interview Question\n\n**Q. If Projection can fetch selected fields, why do we need DTO?**\n\nProjection is mainly used to retrieve specific fields from the\ndatabase without fetching unnecessary entity data. DTO is used to\ntransfer data between application layers and clients. DTO provides\ngreater flexibility for data transformation, validation, and API\ncontract management. Therefore, Projection is suitable for simple\nread-only operations, whereas DTO is preferred for complex\napplication requirements.\n\n## 8. Remember\n\n**Projection = Data Fetching Technique**\n\n**DTO = Data Transfer Pattern**",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Problem Statement\n=================\n\n-> Suppose the User entity contains :\n  --> id\n  --> name\n  --> email\n  --> password\n  --> address\n  --> age\n\n-> But client/front end only needs:\n  --> name\n  --> age \n\n-> Should we send complete entity ?\n\nSolution : Use DTO\n--------------------------\n\n-> A DTO (Data Transfer Object) is a simple data container class used only to carry data between :\n\n  --> controller -> service\n  --> Service -> Client (API response)\n  --> Service -> Service\n\n-> It does not :\n  --> represent database table \n  --> contain JPA annotations\n  --> have business logic\n  --> have database relationship\n\n-> It is just plan java class with fields + getters/setters .\n\n\nEntity\n=======\n\n-> An entity class represents a database table .\n\n-> It is managed by :\n  --> JPA\n  --> Hibernate \n  --> Spring Data JPA\n\n-> It contains:\n  --> @Entity\n  --> @Id\n  --> @Column\n  --> Relationships ( @OneToMany , @manyToOne , etc )\n  --> Persistence lifecycle ( managed by EntityManager )\n\n\nReal World Analogy\n------------------------\n\nEntity -> Your Adhar record in Government database .\n\n  --> Contains full information\n  --> Used by the backend (database)\n  --> Has annotations like @Entity , @Id\n  --> Not supposed to be directly exposed to the outside world .\n\n\nDTO -> The Adhar card you show to people .\n\n  --> Shows only selected fields .\n  --> Safe to share \n  --> Does not contains sensitive internal data .\n  --> Lightweight\n\n-> We never give entire government record ; we give a summary (DTO) .\n\n\n\nEntity Vs DTO\n--------------------\n\nEntity                                                DTO\n\n-> Represent DB table                    Transfers data across layers\n\n-> Stored in DB                             Not stored in DB\n\n-> Contains JPA annotations              Does contains annotations\n\n-> Can Have relationships                   Usually No \n\n-> Sometimes contains business logic     Never contains business logic\n\n-> Not safe to expose extrenally         Safe to expose\n\n-> Contains full data                        Selective data \n\n\n\nWhy do we Use DTO In Spring >\n----------------------------------------\n\n-> To return API responses \n\n-> To prevent exposing internal entity structure in API responses \n\n-> To improve performance ( select only required columns )\n\n-> To validate API inputs \n\n\nWhy do we Use Projection In Spring ?\n----------------------------------------------\n\n-> few fields required \n-> Read only view needed\n-> Quick solution required \n\n\n\n\nUsing JpaRepository\n===================\n\n-> JpaRepository is a key interface in Spring Data JPA .\n\n-> It extends the PaginationAndSortingRespository interface which itself extends the CrudRepository interface .\n\nSpring Data Repository interface \n------------------------------------------\n\nRepository\n\n\nCrudRepository\n\n\nPaginationAndSortingRepository\n\n\nJpaRespository\n\n\n\n-> JpaRepository provides a complete set of CRUD methods as well as methods for applying sorting and paging to our entities .\n\n\nSorting Using JPA\n----------------------\n\n-> Sorting in Spring Data JPA using JpaRepository is straightforward and can be accomplished by calling overloaded version of the method findAll() .\n\n-> This method has the following declaration :\n\n    --> public List <E> findAll ( Sort ) ;\n\n\nWhat is Sort ?\n==============\n\n-> Sort is a class .\n\n-> Its available in the package org.springframework.data.domain.Sort .\n\n-> How do we create the object of Sort class ?\n---------------------------------------------------------\n\n-> To create the Sort object we can call its static method called by() which accepts property/field name as arguement and returns a Sort object .\n\n  --> public static Sort by (String ... properties) ;\n\n\n\n\n\n# Projection vs DTO – Spring Data JPA\n\n## 1. Projection\n\n**Definition:** Projection is a Spring Data JPA feature used to retrieve only the required fields from an entity instead of fetching all entity fields.\n\n**Purpose:**\n- Fetch only required database columns.\n- Avoid unnecessary data retrieval.\n- Improve query efficiency.\n- Useful for simple read-only operations.\n\n**Example:**\n\nSuppose the User entity contains: `id, name, age, email`.\n\nWe only need `name` and `email`.\n\n**Projection Interface:**\n```java\npublic interface UserProjection {\n    String getName();\n    String getEmail();\n}\n```\n\n**Repository:**\n```java\npublic interface UserRepository extends JpaRepository<User, Integer> {\n    List<UserProjection> findAllProjectedBy();\n}\n```\n\nSpring Data JPA automatically provides the implementation of the interface using a proxy.\n\n## 2. DTO (Data Transfer Object)\n\n**Definition:** DTO is a design pattern used to transfer data between different layers of an application or between the backend and client.\n\n**Purpose:**\n- Transfer only required data.\n- Hide sensitive entity fields.\n- Transform data before sending it to the client.\n- Maintain independent API request and response structures.\n- Combine data from multiple sources.\n\n**Example:**\n\n```java\npublic class UserDTO {\n\n    private String name;\n    private String email;\n    private int age;\n\n    public UserDTO(String name, String email, int age) {\n        this.name = name;\n        this.email = email;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public int getAge() {\n        return age;\n    }\n}\n```\n\n**JPQL Constructor Expression:**\n\n```java\n@Query(\"\"\"\n    SELECT new in.spring.databaseapp.dto.UserDTO(\n        u.name, u.email, u.age\n    )\n    FROM User u\n\"\"\")\nList<UserDTO> findAllUserDetails();\n```\n\nNote: JPQL constructor expressions require the fully qualified DTO class name and a matching constructor.\n\n## 3. Difference Between Projection and DTO\n\n| Projection | DTO |\n|---|---|\n| Spring Data JPA feature | Design pattern |\n| Mainly used to fetch selected fields | Used to transfer data |\n| Commonly used in read operations | Used in read and write operations |\n| Interface-based projections supported | Usually a class or record |\n| Spring Data creates interface projection implementation | Developer defines the DTO |\n| Useful for simple database queries | Useful for complex data transformation |\n| Can be returned directly from a controller | Commonly used as API request/response |\n\n## 4. Can Projection Replace DTO?\n\nYes, Projection can replace DTO in many simple read-only scenarios, but not in every situation.\n\n| Scenario | Recommended |\n|---|---|\n| Fetching selected database columns | Projection |\n| Simple read-only queries | Projection |\n| Complex API response | DTO |\n| POST request data | DTO |\n| Request validation | DTO |\n| Combining data from multiple sources | DTO |\n| Custom data transformation | DTO |\n\n## 5. Application Flow\n\n**Simple read operation:**\n\nDatabase → Repository → Projection → Client\n\n**Complex API response:**\n\nDatabase → Repository → Service → Entity-to-DTO Mapping → Controller → Client\n\n## 6. Important Interview Points\n\n1. Projection is a Spring Data JPA feature, whereas DTO is a design pattern.\n2. Projection is mainly used to fetch selected fields from the database.\n3. DTO is used to transfer data between application layers and clients.\n4. Interface-based projections are implemented automatically by Spring Data JPA using proxies.\n5. DTO provides more flexibility for data transformation and API contract management.\n6. Projection can be returned directly as a REST API response, but DTO is often preferred for complex APIs.\n7. DTO does not have to be a JPA entity.\n8. DTO and class-based Projection can overlap. A DTO returned through a JPQL constructor expression is also called a class-based projection.\n\n## 7. Interview Question\n\n**Q. If Projection can fetch selected fields, why do we need DTO?**\n\nProjection is mainly used to retrieve specific fields from the database without fetching unnecessary entity data. DTO is used to transfer data between application layers and clients. DTO provides greater flexibility for data transformation, validation, and API contract management. Therefore, Projection is suitable for simple read-only operations, whereas DTO is preferred for complex application requirements.\n\n## 8. Remember\n\n**Projection = Data Fetching Technique**\n\n**DTO = Data Transfer Pattern**",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "E9RF6hc_YMYxnGYXiW6qb",
+      "type": "line",
+      "x": 931.4000091552734,
+      "y": 2098.2000122070312,
+      "width": 0.8000030517578125,
+      "height": 428.20001220703125,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1466534378,
+      "version": 72,
+      "versionNonce": 1004462582,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797863783922,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.8000030517578125,
+          428.20001220703125
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "9sNSP1IL1vKTz6ZFnM11n",
+      "type": "line",
+      "x": 537.8000001907349,
+      "y": 2131.199996948242,
+      "width": 700.0000486373901,
+      "height": 4.5999908447265625,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1074610986,
+      "version": 130,
+      "versionNonce": 1732705770,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797863795821,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          700.0000486373901,
+          -4.5999908447265625
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "db1ps74ChWV2sEdb-UD9W",
+      "type": "arrow",
+      "x": 602.1582000739872,
+      "y": 3450.5819238774475,
+      "width": 0.8000030517578125,
+      "height": 36.4000244140625,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a6",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1941627743,
+      "version": 23,
+      "versionNonce": 2146877823,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797956704928,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.8000030517578125,
+          -36.4000244140625
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "cV0Ynqq0VV_OPdl60ZL66",
+      "type": "arrow",
+      "x": 603.0220965940506,
+      "y": 3521.7455396678997,
+      "width": 0.8000030517578125,
+      "height": 36.4000244140625,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a7",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 716239825,
+      "version": 26,
+      "versionNonce": 283398577,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797956708149,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.8000030517578125,
+          -36.4000244140625
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "g7MhchOkjMDGQoJQkJvly",
+      "type": "arrow",
+      "x": 605.422090490535,
+      "y": 3598.5455579784466,
+      "width": 0.8000030517578125,
+      "height": 36.4000244140625,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a8",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1572243967,
+      "version": 26,
+      "versionNonce": 796062239,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797956710247,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.8000030517578125,
+          -36.4000244140625
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "DSoK5XASMjLQ2HZMmVqwT",
+      "type": "freedraw",
+      "x": 882.1582000739872,
+      "y": 3388.181929980963,
+      "width": 36,
+      "height": 203.20001220703125,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a9",
+      "roundness": null,
+      "seed": 967661119,
+      "version": 154,
+      "versionNonce": 1834747871,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797956730610,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -0.600006103515625
+        ],
+        [
+          0,
+          -1.399993896484375
+        ],
+        [
+          -0.79998779296875,
+          -2.999969482421875
+        ],
+        [
+          -0.79998779296875,
+          -4.600006103515625
+        ],
+        [
+          -0.79998779296875,
+          -5.399993896484375
+        ],
+        [
+          -0.79998779296875,
+          -6.20001220703125
+        ],
+        [
+          -0.79998779296875,
+          -6.999969482421875
+        ],
+        [
+          -0.79998779296875,
+          -7.800018310546875
+        ],
+        [
+          -0.79998779296875,
+          -10.999984741210938
+        ],
+        [
+          -0.79998779296875,
+          -13.400009155273438
+        ],
+        [
+          -0.79998779296875,
+          -14.999984741210938
+        ],
+        [
+          0,
+          -18.20001220703125
+        ],
+        [
+          1.600006103515625,
+          -18.999984741210938
+        ],
+        [
+          1.600006103515625,
+          -19.800003051757812
+        ],
+        [
+          2.399993896484375,
+          -20.600006103515625
+        ],
+        [
+          3.20001220703125,
+          -20.600006103515625
+        ],
+        [
+          8.800048828125,
+          -20.600006103515625
+        ],
+        [
+          12,
+          -19.800003051757812
+        ],
+        [
+          16.800048828125,
+          -17.400009155273438
+        ],
+        [
+          18.399993896484375,
+          -16.600006103515625
+        ],
+        [
+          20.800048828125,
+          -16.600006103515625
+        ],
+        [
+          21.600006103515625,
+          -16.600006103515625
+        ],
+        [
+          22.399993896484375,
+          -15.800003051757812
+        ],
+        [
+          23.20001220703125,
+          -14.999984741210938
+        ],
+        [
+          24,
+          -13.400009155273438
+        ],
+        [
+          24,
+          -12.600006103515625
+        ],
+        [
+          24.800048828125,
+          -10.999984741210938
+        ],
+        [
+          24.800048828125,
+          -8.600006103515625
+        ],
+        [
+          25.600006103515625,
+          -6.999969482421875
+        ],
+        [
+          25.600006103515625,
+          -5.399993896484375
+        ],
+        [
+          25.600006103515625,
+          -4.600006103515625
+        ],
+        [
+          25.600006103515625,
+          -2.999969482421875
+        ],
+        [
+          25.600006103515625,
+          -1.399993896484375
+        ],
+        [
+          25.600006103515625,
+          -0.600006103515625
+        ],
+        [
+          24.800048828125,
+          0.199981689453125
+        ],
+        [
+          23.20001220703125,
+          1.000030517578125
+        ],
+        [
+          23.20001220703125,
+          2.600006103515625
+        ],
+        [
+          22.399993896484375,
+          3.399993896484375
+        ],
+        [
+          21.600006103515625,
+          4.199981689453125
+        ],
+        [
+          19.20001220703125,
+          5.79998779296875
+        ],
+        [
+          18.399993896484375,
+          9.000030517578125
+        ],
+        [
+          16,
+          10.600006103515625
+        ],
+        [
+          13.600006103515625,
+          14.600006103515625
+        ],
+        [
+          11.20001220703125,
+          17.000030517578125
+        ],
+        [
+          10.399993896484375,
+          17.79998779296875
+        ],
+        [
+          8.800048828125,
+          19.399993896484375
+        ],
+        [
+          8,
+          20.199981689453125
+        ],
+        [
+          6.399993896484375,
+          21.79998779296875
+        ],
+        [
+          6.399993896484375,
+          23.399993896484375
+        ],
+        [
+          4.800048828125,
+          25.000030517578125
+        ],
+        [
+          4,
+          26.600006103515625
+        ],
+        [
+          3.20001220703125,
+          29.000030517578125
+        ],
+        [
+          2.399993896484375,
+          31.399993896484375
+        ],
+        [
+          2.399993896484375,
+          33.79998779296875
+        ],
+        [
+          0.800048828125,
+          36.199981689453125
+        ],
+        [
+          0.800048828125,
+          39.399993896484375
+        ],
+        [
+          0.800048828125,
+          44.199981689453125
+        ],
+        [
+          0.800048828125,
+          47.399993896484375
+        ],
+        [
+          1.600006103515625,
+          51.399993896484375
+        ],
+        [
+          2.399993896484375,
+          53.79998779296875
+        ],
+        [
+          4,
+          57.79998779296875
+        ],
+        [
+          6.399993896484375,
+          61
+        ],
+        [
+          6.399993896484375,
+          62.600006103515625
+        ],
+        [
+          7.20001220703125,
+          62.600006103515625
+        ],
+        [
+          8,
+          63.399993896484375
+        ],
+        [
+          8.800048828125,
+          64.19998168945312
+        ],
+        [
+          10.399993896484375,
+          64.19998168945312
+        ],
+        [
+          10.399993896484375,
+          63.399993896484375
+        ],
+        [
+          10.399993896484375,
+          62.600006103515625
+        ],
+        [
+          10.399993896484375,
+          61.79998779296875
+        ],
+        [
+          10.399993896484375,
+          61
+        ],
+        [
+          10.399993896484375,
+          59.399993896484375
+        ],
+        [
+          10.399993896484375,
+          58.600006103515625
+        ],
+        [
+          10.399993896484375,
+          57.79998779296875
+        ],
+        [
+          10.399993896484375,
+          57
+        ],
+        [
+          9.600006103515625,
+          57
+        ],
+        [
+          9.600006103515625,
+          55.399993896484375
+        ],
+        [
+          8.800048828125,
+          55.399993896484375
+        ],
+        [
+          8,
+          55.399993896484375
+        ],
+        [
+          7.20001220703125,
+          55.399993896484375
+        ],
+        [
+          4.800048828125,
+          55.399993896484375
+        ],
+        [
+          4,
+          55.399993896484375
+        ],
+        [
+          3.20001220703125,
+          56.199981689453125
+        ],
+        [
+          3.20001220703125,
+          57
+        ],
+        [
+          3.20001220703125,
+          58.600006103515625
+        ],
+        [
+          3.20001220703125,
+          61
+        ],
+        [
+          3.20001220703125,
+          63.399993896484375
+        ],
+        [
+          3.20001220703125,
+          66.60000610351562
+        ],
+        [
+          3.20001220703125,
+          69
+        ],
+        [
+          3.20001220703125,
+          70.60000610351562
+        ],
+        [
+          3.20001220703125,
+          72.19998168945312
+        ],
+        [
+          3.20001220703125,
+          73
+        ],
+        [
+          3.20001220703125,
+          73.79998779296875
+        ],
+        [
+          3.20001220703125,
+          74.60000610351562
+        ],
+        [
+          3.20001220703125,
+          77
+        ],
+        [
+          4,
+          79.39999389648438
+        ],
+        [
+          4.800048828125,
+          85
+        ],
+        [
+          6.399993896484375,
+          91.39999389648438
+        ],
+        [
+          8.800048828125,
+          95.39999389648438
+        ],
+        [
+          12,
+          102.60000610351562
+        ],
+        [
+          13.600006103515625,
+          105
+        ],
+        [
+          18.399993896484375,
+          109
+        ],
+        [
+          19.20001220703125,
+          109.79998779296875
+        ],
+        [
+          20,
+          114.60000610351562
+        ],
+        [
+          21.600006103515625,
+          118.60000610351562
+        ],
+        [
+          23.20001220703125,
+          122.60000610351562
+        ],
+        [
+          24,
+          125.79998779296875
+        ],
+        [
+          24.800048828125,
+          130.60000610351562
+        ],
+        [
+          26.399993896484375,
+          132.19998168945312
+        ],
+        [
+          27.20001220703125,
+          134.60000610351562
+        ],
+        [
+          28,
+          136.19998168945312
+        ],
+        [
+          29.60003662109375,
+          139.39999389648438
+        ],
+        [
+          30.4000244140625,
+          142.60000610351562
+        ],
+        [
+          32,
+          145
+        ],
+        [
+          33.60003662109375,
+          148.19998168945312
+        ],
+        [
+          34.4000244140625,
+          149.79998779296875
+        ],
+        [
+          34.4000244140625,
+          151.39999389648438
+        ],
+        [
+          34.4000244140625,
+          152.19998168945312
+        ],
+        [
+          34.4000244140625,
+          153.79998779296875
+        ],
+        [
+          34.4000244140625,
+          157
+        ],
+        [
+          35.20001220703125,
+          161
+        ],
+        [
+          35.20001220703125,
+          164.19998168945312
+        ],
+        [
+          35.20001220703125,
+          167.39999389648438
+        ],
+        [
+          35.20001220703125,
+          169
+        ],
+        [
+          35.20001220703125,
+          172.19998168945312
+        ],
+        [
+          35.20001220703125,
+          173.800048828125
+        ],
+        [
+          35.20001220703125,
+          175.39999389648438
+        ],
+        [
+          35.20001220703125,
+          176.19998168945312
+        ],
+        [
+          35.20001220703125,
+          177.800048828125
+        ],
+        [
+          35.20001220703125,
+          178.60000610351562
+        ],
+        [
+          34.4000244140625,
+          179.39999389648438
+        ],
+        [
+          32.800048828125,
+          180.19998168945312
+        ],
+        [
+          30.4000244140625,
+          181.800048828125
+        ],
+        [
+          28.800048828125,
+          182.60000610351562
+        ],
+        [
+          28,
+          182.60000610351562
+        ],
+        [
+          26.399993896484375,
+          182.60000610351562
+        ],
+        [
+          24.800048828125,
+          182.60000610351562
+        ],
+        [
+          24,
+          182.60000610351562
+        ],
+        [
+          22.399993896484375,
+          182.60000610351562
+        ],
+        [
+          21.600006103515625,
+          181
+        ],
+        [
+          20.800048828125,
+          181
+        ],
+        [
+          20.800048828125,
+          179.39999389648438
+        ],
+        [
+          20,
+          178.60000610351562
+        ],
+        [
+          20,
+          177.800048828125
+        ],
+        [
+          20,
+          177
+        ],
+        [
+          20,
+          176.19998168945312
+        ],
+        [
+          20,
+          175.39999389648438
+        ],
+        [
+          20,
+          174.60000610351562
+        ],
+        [
+          20,
+          173.800048828125
+        ],
+        [
+          20,
+          173
+        ],
+        [
+          20,
+          172.19998168945312
+        ],
+        [
+          20,
+          172.19998168945312
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        20,
+        172.19998168945312
+      ]
+    },
+    {
+      "id": "ZjFKx7_9_9BjypWPWCw_R",
+      "type": "text",
+      "x": 927.7581909187138,
+      "y": 3432.3819421879944,
+      "width": 271.46514067347994,
+      "height": 50,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aA",
+      "roundness": null,
+      "seed": 276221809,
+      "version": 158,
+      "versionNonce": 17331295,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797956780353,
+      "link": null,
+      "locked": false,
+      "text": "This 3 interface belongs to\nSpring Data commons ",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "This 3 interface belongs to Spring Data commons ",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "9LSYn9hX-LOBKuroPqok9",
+      "type": "arrow",
+      "x": 733.4672467248124,
+      "y": 3616.8778369407983,
+      "width": 277.9385947017254,
+      "height": 4.632321239170778,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aB",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1511389937,
+      "version": 39,
+      "versionNonce": 1994881791,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797956791152,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          277.9385947017254,
+          4.632321239170778
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "sIMj-E-gncDS03hZHBUpj",
+      "type": "text",
+      "x": 1038.160487172879,
+      "y": 3586.889216758234,
+      "width": 271.46514067347994,
+      "height": 50,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aD",
+      "roundness": null,
+      "seed": 572846015,
+      "version": 213,
+      "versionNonce": 2105947871,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1797956817696,
+      "link": null,
+      "locked": false,
+      "text": "Belongs to Spring Data\nJPA",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Belongs to Spring Data JPA",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
